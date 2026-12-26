@@ -19,7 +19,7 @@ jobs:
           ./gradlew :app:assembleDebug :zygote:assembleDebug
       - name: Lint for APIs newer than Android 9
         continue-on-error: true
-        run: ./gradlew :app:lintDebug :zygote:lintDebug :common:lintDebug
+        run: ./gradlew :app:lintDebug :zygote:lintDebug :common:lintDebug --continue
       - uses: actions/upload-artifact@v7
         with:
           name: hma-oss-a9
