@@ -45,8 +45,10 @@ object UserService {
                     provider?.call(attr, PROVIDER_AUTHORITY, "", null, extras)
                 } else if (Build.VERSION.SDK_INT == Build.VERSION_CODES.R) {
                     provider?.call("android", null, PROVIDER_AUTHORITY, "", null, extras)
-                } else {
+                } else if (Build.VERSION.SDK_INT == Build.VERSION_CODES.Q) {
                     provider?.call("android", PROVIDER_AUTHORITY, "", null, extras)
+                } else {
+                    provider?.call("android", "", null, extras)
                 }
                 if (reply == null) {
                     logE(TAG) { "Failed to send binder to app" }

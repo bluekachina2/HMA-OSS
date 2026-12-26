@@ -1,0 +1,31 @@
+name: Build Android 9
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          fetch-depth: 0
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build
+        run: |
+          touch local.properties
+          echo 'org.gradle.jvmargs=-Xmx4g' >> gradle.properties
+          ./gradlew :app:assembleDebug :zygote:assembleDebug
+      - name: Lint for APIs newer than Android 9
+        continue-on-error: true
+        run: ./gradlew :app:lintDebug :zygote:lintDebug :common:lintDebug
+      - uses: actions/upload-artifact@v7
+        with:
+          name: hma-oss-a9
+          path: zygote/build/outputs/magisk/debug/*.zip
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: lint-reports
+          path: '**/build/reports/lint-results-*'

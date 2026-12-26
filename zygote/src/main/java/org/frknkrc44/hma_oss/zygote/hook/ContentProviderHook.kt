@@ -3,6 +3,7 @@ package org.frknkrc44.hma_oss.zygote.hook
 import android.database.Cursor
 import android.database.MatrixCursor
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import icu.nullptr.hidemyapplist.common.Constants
@@ -10,6 +11,8 @@ import icu.nullptr.hidemyapplist.common.Utils.startsWithMultiple
 import org.frknkrc44.hma_oss.zygote.util.ContentProviderUtils.getOverriddenDatabaseName
 import org.frknkrc44.hma_oss.zygote.util.Logcat.logD
 import org.frknkrc44.hma_oss.zygote.util.ZLUtils.dumpArgs
+import org.frknkrc44.hma_oss.zygote.util.ZLUtils.getObjectField
+import org.frknkrc44.hma_oss.zygote.util.ZLUtils.thisObject
 import org.frknkrc44.hma_oss.zygote.util.ZLUtils.setArgument
 import org.frknkrc44.hma_oss.zygote.util.ZygoteConstants.CONTENT_PROVIDER_TRANSPORT_CLASS
 
@@ -155,8 +158,13 @@ class ContentProviderHook : IFrameworkHook {
                     }
                     if (methodIdx < 1) return@hookBefore hookData.doSkipAfter()
 
-                    val authority = args[methodIdx - 1]
-                    if (authority != AUTHORITY_NAME) return@hookBefore hookData.doSkipAfter()
+                    // Android 9 passes no authority to call(), so check the provider itself
+                    val isSettings = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        args[methodIdx - 1] == AUTHORITY_NAME
+                    } else {
+                        isSettingsProvider(frame.thisObject)
+                    }
+                    if (!isSettings) return@hookBefore hookData.doSkipAfter()
 
                     val method = args[methodIdx] as? String ?: return@hookBefore hookData.doSkipAfter()
 
@@ -241,6 +249,12 @@ class ContentProviderHook : IFrameworkHook {
             )
         }
     }
+
+    private fun isSettingsProvider(transport: Any): Boolean = runCatching {
+        val transportClass = Class.forName(CONTENT_PROVIDER_TRANSPORT_CLASS)
+        val provider = getObjectField(transport, "this\$0", transportClass)
+        provider?.javaClass?.name == "com.android.providers.settings.SettingsProvider"
+    }.getOrDefault(false)
 
     private fun resolveSetting(caller: String, database: String, name: String): Pair<Boolean, String?> {
         val dbName = getOverriddenDatabaseName(database, name)

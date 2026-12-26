@@ -253,8 +253,8 @@ class UsageStatsHook : IFrameworkHook {
     }
 
     private fun UsageEvents.Event.getTaskRootPackage() =
-        getObjectField(this, "mTaskRootPackage") as? String
+        runCatching { getObjectField(this, "mTaskRootPackage") as? String }.getOrNull()
 
     private fun UsageEvents.Event.getTaskRootClass() =
-        getObjectField(this, "mTaskRootClass") as? String
+        runCatching { getObjectField(this, "mTaskRootClass") as? String }.getOrNull()
 }

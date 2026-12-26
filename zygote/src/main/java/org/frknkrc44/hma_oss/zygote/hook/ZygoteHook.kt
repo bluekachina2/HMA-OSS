@@ -41,8 +41,8 @@ class ZygoteHook : IFrameworkHook {
                 hookIntoZygoteProcess(frame)
             }
 
-            // Try to fix PrivIsolated
-            hookBefore(
+            // Try to fix PrivIsolated (app zygote does not exist on Android 9)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) hookBefore(
                 SERVICE_RECORD_CLASS,
                 CONSTRUCTOR_METHOD_NAME,
             ) { _, frame, _ ->
@@ -88,7 +88,14 @@ class ZygoteHook : IFrameworkHook {
 
     @Suppress("PLATFORM_CLASS_MAPPED_TO_KOTLIN")
     private fun hookIntoZygoteProcessLegacy(frame: EmulatedStackFrame, args: Array<Any?>) {
-        val caller = args.lastOrNullWithType<String>() ?: return
+        // Android 9 has no packageName argument, take it from appDataDir
+        val caller = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            args.lastOrNullWithType<String>()
+        } else {
+            args.filterIsInstance<String>()
+                .lastOrNull { it.startsWith("/data/") || it.startsWith("/mnt/expand/") }
+                ?.substringAfterLast('/')
+        } ?: return
         val isHookEnabled = service.isHookEnabled(caller)
         if (!isHookEnabled) return
 

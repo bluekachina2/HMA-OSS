@@ -3,6 +3,7 @@ package org.frknkrc44.hma_oss.ui.activity
 import android.content.Context
 import android.content.res.Configuration
 import android.content.res.Resources
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -31,7 +32,9 @@ class MainActivity : AppCompatActivity() {
         // I add this manually because the E2E code is not working like I want
         // They should give us a separate method to set it for enableEdgeToEdge
         // Source: https://github.com/androidx/androidx/blob/c0f9aabcf6f32029249ac7647711744b68e2a003/activity/activity/src/main/java/androidx/activity/EdgeToEdge.kt#L299
-        window.isNavigationBarContrastEnforced = !PrefManager.systemWallpaper
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.isNavigationBarContrastEnforced = !PrefManager.systemWallpaper
+        }
 
         if (DynamicColors.isDynamicColorAvailable()) {
             DynamicColors.applyToActivityIfAvailable(

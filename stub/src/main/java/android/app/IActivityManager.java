@@ -11,6 +11,10 @@ public interface IActivityManager extends IInterface {
     ContentProviderHolder getContentProviderExternal(String name, int userId, IBinder token, String tag)
             throws RemoteException;
 
+    // Android 9 (no tag argument)
+    ContentProviderHolder getContentProviderExternal(String name, int userId, IBinder token)
+            throws RemoteException;
+
     void registerUidObserver(IUidObserver observer, int which, int cutpoint, String callingPackage)
             throws RemoteException;
 

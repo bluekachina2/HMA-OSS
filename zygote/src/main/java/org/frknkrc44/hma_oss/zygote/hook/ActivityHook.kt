@@ -34,7 +34,7 @@ class ActivityHook : IFrameworkHook {
     override fun load() {
         hooker.apply {
             val aPRFClazz = when(Build.VERSION.SDK_INT) {
-                Build.VERSION_CODES.Q, Build.VERSION_CODES.R -> PACKAGE_MANAGER_SERVICE_CLASS
+                Build.VERSION_CODES.P, Build.VERSION_CODES.Q, Build.VERSION_CODES.R -> PACKAGE_MANAGER_SERVICE_CLASS
                 Build.VERSION_CODES.S, Build.VERSION_CODES.S_V2 -> PMS_COMPUTER_ENGINE_CLASS
                 else -> COMPUTER_ENGINE_CLASS
             }

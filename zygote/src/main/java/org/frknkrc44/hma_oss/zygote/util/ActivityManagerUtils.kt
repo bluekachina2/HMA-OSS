@@ -5,6 +5,7 @@ import android.app.IUidObserver
 import android.content.Context
 import android.content.IContentProvider
 import android.content.Intent
+import android.os.Build
 import android.os.IBinder
 import android.os.RemoteException
 import android.system.Os
@@ -42,6 +43,11 @@ object ActivityManagerUtils {
     }
 
     fun getContentProviderExternal(name: String?, userId: Int, token: IBinder? = null, tag: String? = null): IContentProvider? {
-        return activityService?.getContentProviderExternal(name, userId, token, tag)?.provider
+        val holder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            activityService?.getContentProviderExternal(name, userId, token, tag)
+        } else {
+            activityService?.getContentProviderExternal(name, userId, token)
+        }
+        return holder?.provider
     }
 }

@@ -74,7 +74,7 @@ val gitCommitCount = "git rev-list refs/remotes/origin/master --count".execute()
 // 432 is the count of commits before license changed
 val gitCommitCountAfterOss = gitCommitCount - 432
 
-val minSdkVer = 29
+val minSdkVer = 28
 extra["minSdkVer"] = minSdkVer
 val targetSdkVer = 37
 extra["targetSdkVer"] = targetSdkVer

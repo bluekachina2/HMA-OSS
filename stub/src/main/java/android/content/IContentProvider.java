@@ -12,6 +12,10 @@ import androidx.annotation.RequiresApi;
 @SuppressLint("ObsoleteSdkInt")
 public interface IContentProvider extends IInterface {
 
+    // Android 9 (no authority argument)
+    Bundle call(String callingPkg, String method, @Nullable String arg, @Nullable Bundle extras)
+            throws RemoteException;
+
     @RequiresApi(Build.VERSION_CODES.Q)
     Bundle call(String callingPkg, String authority, String method, @Nullable String arg, @Nullable Bundle extras)
             throws RemoteException;

@@ -74,7 +74,7 @@ class PermissionManagerHook : PmsHookTargetBase() {
                     methodName,
                     hookData,
                     {
-                        if (Build.VERSION.SDK_INT == Build.VERSION_CODES.Q) {
+                        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q) {
                             args[4] as? Int
                         } else {
                             Binder.getCallingUid()

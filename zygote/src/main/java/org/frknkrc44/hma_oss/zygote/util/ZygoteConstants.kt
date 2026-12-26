@@ -1,5 +1,7 @@
 package org.frknkrc44.hma_oss.zygote.util
 
+import android.os.Build
+
 object ZygoteConstants {
     const val SYSTEM_SERVER_CLASS = "com.android.server.SystemServer"
     const val COMPUTER_CLASS = "com.android.server.pm.Computer"
@@ -14,9 +16,17 @@ object ZygoteConstants {
     const val STORAGE_MANAGER_SERVICE_LIFECYCLE_CLASS = $$"com.android.server.StorageManagerService$Lifecycle"
     const val ACCESSIBILITY_SERVICE_CLASS = "com.android.server.accessibility.AccessibilityManagerService"
     const val CONTENT_PROVIDER_TRANSPORT_CLASS = $$"android.content.ContentProvider$Transport"
-    const val IMM_SERVICE_CLASS = "com.android.server.inputmethod.InputMethodManagerService"
+    val IMM_SERVICE_CLASS = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        "com.android.server.inputmethod.InputMethodManagerService"
+    } else {
+        "com.android.server.InputMethodManagerService"
+    }
     const val IMM_IMPL_CLASS = "com.android.server.inputmethod.IInputMethodManagerImpl"
-    const val ACTIVITY_STARTER_CLASS = "com.android.server.wm.ActivityStarter"
+    val ACTIVITY_STARTER_CLASS = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        "com.android.server.wm.ActivityStarter"
+    } else {
+        "com.android.server.am.ActivityStarter"
+    }
     const val ZYGOTE_PROCESS_CLASS = "android.os.ZygoteProcess"
     const val NATIVE_ZYGOTE_PROCESS_CLASS = "android.os.NativeZygoteProcess"
     const val PROCESS_LIST_CLASS = "com.android.server.am.ProcessList"
