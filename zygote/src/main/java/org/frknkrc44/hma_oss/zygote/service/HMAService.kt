@@ -144,7 +144,7 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
                     }
                     loadPresetCache()
 
-                    configFileListener = object : FileObserver(configFile, CLOSE_WRITE or ATTRIB) {
+                    configFileListener = object : FileObserver(configFile.absolutePath, CLOSE_WRITE or ATTRIB) {
                         override fun onEvent(event: Int, path: String?) {
                             if (writtenByManager) {
                                 writtenByManager = false
