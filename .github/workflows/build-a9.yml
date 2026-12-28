@@ -16,7 +16,7 @@ jobs:
         run: |
           touch local.properties
           echo 'org.gradle.jvmargs=-Xmx4g' >> gradle.properties
-          ./gradlew :app:assembleDebug :zygote:assembleDebug
+          ./gradlew :app:assembleRelease :zygote:assembleRelease
       - name: Test and build the UID filter module
         run: |
           g++ -std=c++17 uidfilter/tests/filter_test.cpp -o "$RUNNER_TEMP/filter_test"
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: hma-oss-a9
-          path: zygote/build/outputs/magisk/debug/*.zip
+          path: zygote/build/outputs/magisk/release/*.zip
       - uses: actions/upload-artifact@v7
         with:
           name: hma-uid-filter
