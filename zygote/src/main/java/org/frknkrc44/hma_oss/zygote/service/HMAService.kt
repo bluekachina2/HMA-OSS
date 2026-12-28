@@ -116,6 +116,8 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
 
     private var config = AtomicReference(JsonConfig())
 
+    private var uidFilter: UidFilterPublisher? = null
+
     init {
         managerWorkMode = if (pms.isConflictingModuleInstalled()) {
             logE(TAG) { "Conflicting module detected, skipping hook" }
@@ -157,6 +159,8 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
                     configFileListener.startWatching()
 
                     managerWorkMode = Constants.MANAGER_WORK_MODE_OK
+
+                    uidFilter = UidFilterPublisher(this, dataDir).apply { schedule() }
                 }
 
                 saveModuleStatus()
@@ -637,6 +641,7 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
             dataHolder.clearUidCache()
 
             config.set(newConfig)
+            uidFilter?.schedule()
 
             // remove filter counts for apps if they are not in config
             dataHolder.removeFilterCountsNotIn(newConfig.scope.keys)
@@ -757,6 +762,8 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
                 }
             }
         }
+
+        uidFilter?.schedule()
     }
 
     override fun getPackagesForPreset(presetName: String) =
@@ -949,6 +956,7 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
             dataHolder.clearUidCache()
             config.set(loading)
             cache = loading
+            uidFilter?.schedule()
         }
 
         if (cache.configVersion != BuildConfig.CONFIG_VERSION) {
