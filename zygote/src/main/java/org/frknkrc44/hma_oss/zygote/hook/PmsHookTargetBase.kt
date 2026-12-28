@@ -38,6 +38,10 @@ abstract class PmsHookTargetBase : IFrameworkHook {
         val callingUid = findCallingUid()
         if (callingUid == null || callingUid == Constants.UID_SYSTEM) return
 
+        // Leave early for callers without hiding enabled, before resolving the target
+        val callingApps = findCallingApps(callingUid) ?: return
+        if (callingApps.none { service.isHookEnabled(it) }) return
+
         val targetApp = findTargetApp() ?: return
         logV(TAG) { "@$methodName incoming query: $callingUid => $targetApp" }
         if (dataHolder.shouldHideFromUid(callingUid, targetApp) == true) {
@@ -46,8 +50,7 @@ abstract class PmsHookTargetBase : IFrameworkHook {
             logD(TAG) { "@$methodName caller cache: $callingUid, target: $targetApp" }
             return
         }
-        val callingApps = findCallingApps(callingUid)
-        val caller = callingApps?.firstOrNull { service.shouldHide(it, targetApp) }
+        val caller = callingApps.firstOrNull { service.shouldHide(it, targetApp) }
         if (caller != null) {
             logD(TAG) { "@$methodName caller: $callingUid $caller, target: $targetApp" }
             hookData.result = generateValueForHiding()
