@@ -16,14 +16,14 @@ jobs:
         run: |
           touch local.properties
           echo 'org.gradle.jvmargs=-Xmx4g' >> gradle.properties
-          ./gradlew :app:assembleDebug :zygote:assembleDebug
+          ./gradlew :app:assembleRelease :zygote:assembleRelease
       - name: Lint for APIs newer than Android 9
         continue-on-error: true
         run: ./gradlew :app:lintDebug :zygote:lintDebug :common:lintDebug --continue
       - uses: actions/upload-artifact@v7
         with:
           name: hma-oss-a9
-          path: zygote/build/outputs/magisk/debug/*.zip
+          path: zygote/build/outputs/magisk/release/*.zip
       - uses: actions/upload-artifact@v7
         if: always()
         with:
