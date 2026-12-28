@@ -17,6 +17,11 @@ jobs:
           touch local.properties
           echo 'org.gradle.jvmargs=-Xmx4g' >> gradle.properties
           ./gradlew :app:assembleDebug :zygote:assembleDebug
+      - name: Test and build the UID filter module
+        run: |
+          g++ -std=c++17 uidfilter/tests/filter_test.cpp -o "$RUNNER_TEMP/filter_test"
+          "$RUNNER_TEMP/filter_test"
+          bash uidfilter/build.sh
       - name: Lint for APIs newer than Android 9
         continue-on-error: true
         run: ./gradlew :app:lintDebug :zygote:lintDebug :common:lintDebug --continue
@@ -24,6 +29,10 @@ jobs:
         with:
           name: hma-oss-a9
           path: zygote/build/outputs/magisk/debug/*.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: hma-uid-filter
+          path: uidfilter/build/hma-uid-filter.zip
       - uses: actions/upload-artifact@v7
         if: always()
         with:
