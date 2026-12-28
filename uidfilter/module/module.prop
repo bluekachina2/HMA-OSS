@@ -1,6 +1,6 @@
 id=hma_uid_filter
 name=HMA UID filter
-version=0.1-test
-versionCode=1
+version=0.2-test
+versionCode=2
 author=bluekachina2
 description=Makes apps hidden by HMA-OSS invisible to UID priority probes. Needs the matching HMA-OSS build.

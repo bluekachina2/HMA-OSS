@@ -11,7 +11,9 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Publishes the UIDs hidden from each configured app, one file per caller UID.
+ * Publishes the UIDs hidden from each configured app, one file per caller UID,
+ * and the same list per "<user>_<package>" for isolated processes, whose UIDs
+ * do not say which app they belong to.
  * The separate UID filter Zygisk module (see /uidfilter) reads these files.
  */
 class UidFilterPublisher(private val service: HMAService, dataDir: String) {
@@ -69,7 +71,9 @@ class UidFilterPublisher(private val service: HMAService, dataDir: String) {
             }
 
             if (hidden.isNotEmpty()) {
-                lists[callerUid.toString()] = hidden.joinToString("\n", postfix = "\n")
+                val content = hidden.joinToString("\n", postfix = "\n")
+                lists[callerUid.toString()] = content
+                callers.forEach { lists["${callerUid / PER_USER_RANGE}_$it"] = content }
             }
         }
 
@@ -85,6 +89,6 @@ class UidFilterPublisher(private val service: HMAService, dataDir: String) {
             if (!temp.renameTo(file)) logE(TAG) { "Failed to replace ${file.path}" }
         }
 
-        logD(TAG) { "Published UID lists for ${lists.size} apps" }
+        logD(TAG) { "Published ${lists.size} UID list files" }
     }
 }
