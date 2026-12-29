@@ -284,4 +284,8 @@
     <string name="sick_mode_title">Sick mode is activated</string>
     <string name="sick_mode_description">HMA-OSS detected possibly conflictable modules and limited its functionality</string>
     <string name="sick_mode_notice">HMA/HMAL configs are compatible with HMA-OSS and you can begin to use with your existing config but you need to uninstall HMA/HMAL then reboot at first</string>
+    <string name="settings_uid_filter">UID filtering</string>
+    <string name="settings_uid_filter_summary">Needs the HMA UID filter module. Force stop apps after changing this</string>
+    <string name="app_uid_filter_opt_out">Skip UID filtering</string>
+    <string name="app_uid_filter_opt_out_desc">Keep normal hiding, but do not filter UID queries for this app. Force stop it after changing this</string>
 </resources>

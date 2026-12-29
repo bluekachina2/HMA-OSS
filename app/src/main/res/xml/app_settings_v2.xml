@@ -33,6 +33,12 @@
             app:singleLineTitle="false"
             android:title="@string/app_invert_activity_launch_protection"
             android:summary="@string/app_invert_activity_launch_protection_desc" />
+        <SwitchPreferenceCompat
+            android:icon="@drawable/outline_shield_24"
+            android:key="uidFilterOptOut"
+            app:singleLineTitle="false"
+            android:title="@string/app_uid_filter_opt_out"
+            android:summary="@string/app_uid_filter_opt_out_desc" />
         <Preference
             android:icon="@drawable/syringe_24px"
             android:key="restrictZygotePermissions"

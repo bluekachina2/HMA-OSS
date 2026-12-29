@@ -82,6 +82,13 @@ object ConfigManager {
             saveConfig()
         }
 
+    var uidFilterEnabled: Boolean
+        get() = config.uidFilterEnabled
+        set(value) {
+            config.uidFilterEnabled = value
+            saveConfig()
+        }
+
     var disableActivityLaunchProtection: Boolean
         get() = config.disableActivityLaunchProtection
         set(value) {

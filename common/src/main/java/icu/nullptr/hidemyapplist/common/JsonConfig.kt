@@ -42,6 +42,11 @@ data class JsonConfig(
     var disableActivityLaunchProtection: Boolean = false,
 
     /**
+     * Enable/disable UID filtering, which needs the separate UID filter module
+     */
+    var uidFilterEnabled: Boolean = true,
+
+    /**
      * Enable/disable alternative (propless) appdata isolation
      */
     var altAppDataIsolation: Boolean = false,
@@ -158,6 +163,11 @@ data class JsonConfig(
          * for the target app or the app assumes the vold isolation as a detection point
          */
         var excludeVoldIsolation: Boolean = false,
+
+        /**
+         * Do not apply UID filtering to this app
+         */
+        var uidFilterOptOut: Boolean = false,
 
         /**
          * A list of removed Zygote permissions while the app was launching

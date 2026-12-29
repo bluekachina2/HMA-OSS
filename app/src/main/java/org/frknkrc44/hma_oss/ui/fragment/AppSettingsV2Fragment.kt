@@ -165,6 +165,7 @@ class AppSettingsV2Fragment : Fragment(R.layout.fragment_settings) {
                 "excludeTargetInstallationSource" -> pack.config.excludeTargetInstallationSource
                 "invertActivityLaunchProtection" -> pack.config.invertActivityLaunchProtection
                 "excludeVoldIsolation" -> pack.config.excludeVoldIsolation
+                "uidFilterOptOut" -> pack.config.uidFilterOptOut
                 else -> throw IllegalArgumentException("Invalid key: $key")
             }
         }
@@ -178,6 +179,7 @@ class AppSettingsV2Fragment : Fragment(R.layout.fragment_settings) {
                 "excludeTargetInstallationSource" -> pack.config.excludeTargetInstallationSource = value
                 "invertActivityLaunchProtection" -> pack.config.invertActivityLaunchProtection = value
                 "excludeVoldIsolation" -> pack.config.excludeVoldIsolation = value
+                "uidFilterOptOut" -> pack.config.uidFilterOptOut = value
                 else -> throw IllegalArgumentException("Invalid key: $key")
             }
         }

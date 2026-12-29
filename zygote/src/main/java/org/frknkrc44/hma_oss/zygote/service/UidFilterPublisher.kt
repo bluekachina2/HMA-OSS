@@ -56,12 +56,17 @@ class UidFilterPublisher(private val service: HMAService, dataDir: String) {
         }
 
         val appUids = packages.keys.filter { it % PER_USER_RANGE in APP_IDS }.sorted()
-        val scope = service.getConfig().scope.keys
+        val config = service.getConfig()
+        val scope = config.scope
         val lists = mutableMapOf<String, String>()
 
         for (callerUid in appUids) {
             val callers = packages.getValue(callerUid)
+            // Turned off globally: publish nothing, so the old files are deleted below
+            if (!config.uidFilterEnabled) break
             if (callers.none { it in scope }) continue
+            // Apps sharing a UID share a filter, so one opt-out covers them all
+            if (callers.any { scope[it]?.uidFilterOptOut == true }) continue
 
             // A UID is hidden only if every package of it is hidden from every caller package
             val hidden = appUids.filter { targetUid ->
