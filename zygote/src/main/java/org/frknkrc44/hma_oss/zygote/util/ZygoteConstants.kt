@@ -4,7 +4,7 @@ import android.os.Build
 
 object ZygoteConstants {
     const val SYSTEM_SERVER_CLASS = "com.android.server.SystemServer"
-    const val COMPUTER_CLASS = "com.android.server.pm.Computer"
+    const val ZYGOTE_INIT_CLASS = "com.android.internal.os.ZygoteInit"
     const val COMPUTER_ENGINE_CLASS = "com.android.server.pm.ComputerEngine"
     const val PACKAGE_MANAGER_SERVICE_CLASS = "com.android.server.pm.PackageManagerService"
     const val PMS_COMPUTER_TRACKER_CLASS = $$"com.android.server.pm.PackageManagerService$ComputerTracker"
@@ -46,6 +46,9 @@ object ZygoteConstants {
     const val SYNC_MANAGER_CLASS = "com.android.server.content.SyncManager"
     const val PACKAGE_INSTALLER_SERVICE_CLASS = "com.android.server.pm.PackageInstallerService"
     const val INSTALLER_CLASS = "com.android.server.pm.Installer"
+    const val APP_WIDGET_SERVICE_IMPL_CLASS = "com.android.server.appwidget.AppWidgetServiceImpl"
+    const val PACKAGE_INSTALLER_SESSION_CLASS = "com.android.server.pm.PackageInstallerSession"
+    const val PACKAGE_MANAGER_EXCEPTION_CLASS = "com.android.server.pm.PackageManagerException"
 
     const val CONSTRUCTOR_METHOD_NAME = "<init>"
 
@@ -56,4 +59,7 @@ object ZygoteConstants {
     const val GBOARD_CLASS_NAME = "com.android.inputmethod.latin.LatinIME"
 
     const val PARAMETER_COUNT_UNKNOWN = -1
+
+    const val INSTALL_FAILED_INVALID_APK = -2
+    const val MISSING_EXISTING_BASE_PACKAGE = "Missing existing base package"
 }
